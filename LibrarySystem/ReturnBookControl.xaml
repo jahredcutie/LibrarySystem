@@ -1,0 +1,83 @@
+<UserControl x:Class="LibrarySystem.ReturnBookControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="White">
+        <StackPanel Margin="50" HorizontalAlignment="Center" Width="700">
+            <TextBlock Text="🔄 Return Book" 
+                       FontSize="36" 
+                       FontWeight="Bold" 
+                       Foreground="#F57C00" 
+                       Margin="0,0,0,30"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Process book returns and check for late fees" 
+                       FontSize="16" 
+                       Foreground="#666"
+                       Margin="0,0,0,40"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Return Book Form -->
+            <Border BorderBrush="#DDD" BorderThickness="2" CornerRadius="10" Padding="40">
+                <StackPanel>
+                    <!-- Book ID -->
+                    <TextBlock Text="Book ID" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBox x:Name="BookIdTextBox" Height="40" FontSize="16" Padding="10" Margin="0,0,0,12" TextChanged="BookIdTextBox_TextChanged"/>
+
+                    <!-- Borrow Info -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock x:Name="BorrowerInfoText" FontSize="13" Foreground="#0F172A"/>
+                        <TextBlock x:Name="BookInfoText" FontSize="12" Foreground="#475569"/>
+                        <TextBlock x:Name="DatesInfoText" FontSize="12" Foreground="#475569"/>
+                    </StackPanel>
+
+                    <!-- Fees and Condition -->
+                    <Grid Margin="0,0,0,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Condition" FontSize="14" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="ReturnConditionCombo" Height="34" Margin="0,6,0,0" SelectionChanged="ReturnConditionCombo_SelectionChanged">
+                                <ComboBoxItem Content="Good Condition"/>
+                                <ComboBoxItem Content="Poor Condition"/>
+                                <ComboBoxItem Content="Damaged"/>
+                                <ComboBoxItem Content="Lost"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Total Payment" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBox x:Name="TotalPaymentTextBox" Height="34" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="LateFeeTextBlock" Text="Overdue: ₱0" FontSize="12" Foreground="#F57C00" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="ConditionFeeText" Text="Condition Fee: ₱0" FontSize="12" Foreground="#0F172A"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="Return Book" 
+                                Width="150" Height="45" 
+                                Background="#F57C00" 
+                                Foreground="White" 
+                                BorderThickness="0" 
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Margin="0,0,15,0"
+                                Cursor="Hand"
+                                Click="ReturnBookButton_Click"/>
+                        <Button Content="Clear" 
+                                Width="150" Height="45" 
+                                Background="#999" 
+                                Foreground="White" 
+                                BorderThickness="0" 
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                Click="ClearButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

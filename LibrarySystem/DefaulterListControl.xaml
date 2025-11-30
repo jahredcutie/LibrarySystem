@@ -1,0 +1,109 @@
+<UserControl x:Class="LibrarySystem.DefaulterListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="White" Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Title -->
+            <RowDefinition Height="Auto"/>
+            <!-- Subtitle -->
+            <RowDefinition Height="Auto"/>
+            <!-- Search -->
+            <RowDefinition Height="Auto"/>
+            <!-- Summary Card -->
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- DATAGRID (EXPANDS FULL SCREEN) -->
+        </Grid.RowDefinitions>
+
+        <!-- TITLE -->
+        <TextBlock Grid.Row="0" Text="👥 Defaulter List" 
+                   FontSize="36" FontWeight="Bold" 
+                   Foreground="#D32F2F" Margin="0,0,0,20"/>
+
+        <!-- SUBTITLE -->
+        <TextBlock Grid.Row="1" Text="Students with overdue books and pending fines"
+                   FontSize="16" Foreground="#666"
+                   Margin="0,0,0,30"/>
+
+        <!-- SEARCH BAR -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBox x:Name="SearchTextBox"
+                     Width="350" Height="40"
+                     FontSize="16"
+                     VerticalContentAlignment="Center"
+                     Padding="10"
+                     Text="Search by Student ID or Name..."
+                     Foreground="#999"
+                     GotFocus="SearchTextBox_GotFocus"
+                     LostFocus="SearchTextBox_LostFocus"/>
+
+            <Button Content="Search"
+                    Width="120" Height="40"
+                    Background="#D32F2F" Foreground="White"
+                    FontSize="16" Margin="10,0,0,0"
+                    Click="SearchButton_Click"/>
+
+            <Button Content="Reset"
+                    Width="120" Height="40"
+                    Background="#9E9E9E" Foreground="White"
+                    FontSize="16" Margin="10,0,0,0"
+                    Click="ResetButton_Click"/>
+        </StackPanel>
+
+        <!-- SUMMARY CARD -->
+        <Border Grid.Row="3" Background="#FFCDD2" Padding="20"
+                Margin="0,0,0,30" CornerRadius="8">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="⚠️" FontSize="32" Margin="0,0,15,0"/>
+                <StackPanel>
+                    <TextBlock Text="Total Defaulters" FontSize="14" Foreground="#666"/>
+                    <TextBlock x:Name="TotalDefaultersText" Text="0 Students" 
+                               FontSize="28" FontWeight="Bold" Foreground="#D32F2F"/>
+                </StackPanel>
+
+                <TextBlock Text="📊" FontSize="32" Margin="30,0,15,0"/>
+                <StackPanel>
+                    <TextBlock Text="Total Pending Fines" FontSize="14" Foreground="#666"/>
+                    <TextBlock x:Name="TotalFinesText" Text="₱0.00" 
+                               FontSize="28" FontWeight="Bold" Foreground="#D32F2F"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- HEADER -->
+        <TextBlock Grid.Row="4" Text="Defaulter List"
+                   FontSize="20" FontWeight="SemiBold"
+                   Foreground="#333"
+                   Margin="0,0,0,10"/>
+
+        <!-- DATAGRID (FULL SCREEN) -->
+        <Border Grid.Row="5" BorderBrush="#DDD" BorderThickness="1" CornerRadius="5">
+            <DataGrid x:Name="DefaultersDataGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="None"
+                      Background="White"
+                      AlternatingRowBackground="#F9F9F9"
+                      HeadersVisibility="Column"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Student ID" Width="120" Binding="{Binding StudentId}"/>
+                    <DataGridTextColumn Header="Student Name" Width="250" Binding="{Binding StudentName}"/>
+                    <DataGridTextColumn Header="Book ID" Width="100" Binding="{Binding BookId}"/>
+                    <DataGridTextColumn Header="Book Title" Width="250" Binding="{Binding BookTitle}"/>
+                    <DataGridTextColumn Header="Days Overdue" Width="130" Binding="{Binding DaysOverdue}"/>
+                    <DataGridTextColumn Header="Fine Amount" Width="130" Binding="{Binding FineAmount, StringFormat=₱{0:F2}}"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+        </Border>
+
+    </Grid>
+
+</UserControl>
